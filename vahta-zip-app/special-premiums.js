@@ -25,13 +25,19 @@
         if(Number(yr.travels[7])===2400) yr.travels[7]=2258.95;
         if(Number(yr.travels[8])===2400) yr.travels[8]=2156.275;
       }
+      // Фактическая сумма дороги по октябрьской расчётке: 1 день = 2 155,27 ₽.
+      // Это обычная дорожная выплата; обучение и надбавку за особо важные работы НЕ включаем.
+      if(Array.isArray(yr.travels) && Number(yr.travels[9])===2400) yr.travels[9]=2155.27;
       // Фактические количества из расчёток:
       // август 2026: путь 1 день, вахтовая 22 дня;
-      // сентябрь 2026: путь 2 дня, вахтовая 8 дней.
+      // сентябрь 2026: путь 2 дня, вахтовая 8 дней;
+      // октябрь 2026: путь 1 день, вахтовая 22 дня.
       if(yr.travelDaysOverride[7]==null) yr.travelDaysOverride[7]=1;
       if(yr.vakhDaysOverride[7]==null) yr.vakhDaysOverride[7]=22;
       if(yr.travelDaysOverride[8]==null) yr.travelDaysOverride[8]=2;
       if(yr.vakhDaysOverride[8]==null) yr.vakhDaysOverride[8]=8;
+      if(yr.travelDaysOverride[9]==null) yr.travelDaysOverride[9]=1;
+      if(yr.vakhDaysOverride[9]==null) yr.vakhDaysOverride[9]=22;
     }
     return yr;
   }
@@ -77,6 +83,14 @@
         if(d<=15){b15+=opD+hpD+npD;v15+=vp;}
       }
 
+      // Октябрь 2026: в присланном графике было 244 ч / 50 ночных, а в
+      // расчётке регулярная работа = 236 ч / 54 ночных. Эти показатели
+      // отличаются из-за нестандартных событий; не превращаем обучение
+      // в обычную работу. Корректируем только этот известный вариант
+      // графика — пользовательские изменения часов не переопределяем.
+      var octReferenceAdjusted=(Number(y)===2026 && m===9 && hours===244 && nightH===50);
+      if(octReferenceAdjusted){hours=236;nightH=54;}
+
       // Бухгалтерия округляет строки расчётки отдельно до копеек.
       var op=r2(hours*tar);
       var hp=r2(holH*tar);
@@ -109,7 +123,7 @@
       var av=r2(b15*mult*(1-p.ndfl1/100-p.prof/100)*p.avansK+v15);
       av=Math.min(Math.max(av,0),Math.max(r2(net-vacNet),0));
       months.push({y:y,m:m,days:days,hours:hours,nightH:nightH,holH:holH,workDays:wd,onDays:onDaysCalc,
-        moveDays:moveDaysCalc,extra:ex,specialBase:specialBase,specialGross:specialGross,accrued:acc,vahta:vah,taxable:tax,ndfl:ndfl,prof:prof,net:net,
+        moveDays:moveDaysCalc,octReferenceAdjusted:octReferenceAdjusted,extra:ex,specialBase:specialBase,specialGross:specialGross,accrued:acc,vahta:vah,taxable:tax,ndfl:ndfl,prof:prof,net:net,
         avans:av,rest:r2(net-av-vacNet),tariff:tar,ytd:r2(ytdM+ytdR),rksnBase:rB,vacA:vacA,vacNet:vacNet});
     }
     months.vacRuns=runs;
@@ -148,6 +162,21 @@
         leaf.appendChild(box);
       }
 
+      if(leaf && sy===2026 && sm===9 && !leaf.querySelector('[data-reference-2026-10]')){
+        const box=document.createElement('p');
+        box.className='note';box.setAttribute('data-reference-2026-10','1');
+        box.innerHTML='<b>Октябрь 2026 — только обычная зарплата.</b> Из расчёта исключены разовые строки <b>2000 «Особо важные работы»</b>, <b>1561 «Обучение на курсах ПК»</b> и <b>4210 «Оплата обучения»</b>, а также зависимые от них РК/СН и доля премии. В расчётке они были, поэтому её итог <b>426 532,69 ₽</b> заведомо выше обычного прогноза. Обычные данные: <b>236 рабочих ч, 54 ночных ч, 1 день в пути (2 155,27 ₽), 22 дня вахтовой</b>.'+
+           (M.octReferenceAdjusted?'<br><b>Примечание:</b> для этого графика скорректированы 244/50 на 236/54 по фактической расчётке. При изменении графика исправление автоматически отключается.':'')+
+           '<br><b>Прогноз без разовых начислений:</b> '+rub(M.accrued,2)+' начислено.';
+        leaf.appendChild(box);
+      }
+      if(leaf && sy===2026 && sm===10 && !leaf.querySelector('[data-reference-2026-11]')){
+        const box=document.createElement('p');
+        box.className='note';box.setAttribute('data-reference-2026-11','1');
+        box.innerHTML='<b>Ноябрь 2026:</b> в фактической расчётке 0 отработанных часов и нет начислений. График с нулём смен должен давать нулевую обычную зарплату.';
+        leaf.appendChild(box);
+      }
+
       if(S.panel==='oklad'){
         const panel=document.querySelector('#app .panel');
         const table=panel && panel.querySelector('table');
@@ -164,7 +193,7 @@
             tr.insertBefore(td,tr.children[3]||null);
           });
           const note=panel.querySelector('p.note');
-          if(note) note.innerHTML='«Праздн. премия, база» — сумма премии <b>до РК/СН</b>; программа сама добавит районный и северный коэффициенты. Для августа 2026 из расчётки: <b>40 986 ₽</b>. «Прочие начисления» оставлены для сумм, которые уже известны целиком.';
+          if(note) note.innerHTML='«Праздн. премия, база» — сумма до РК/СН; программа добавляет коэффициенты. В августе 2026 база <b>40 986 ₽</b>. <b>Разовые октябрьские выплаты за обучение (1561, 4210) и особо важные работы (2000) в обычную зарплату НЕ входят.</b> Не переносите их в «Прочие начисления», если хотите прогноз регулярных выплат.';
         }
       }
     }catch(e){}
