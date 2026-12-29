@@ -43,13 +43,15 @@
         const first=items[0].row;
         const what=first.querySelector('.what');
         const sum=first.querySelector('.sum');
-        if(what){
-          if(pieces.length>1){
-            const details=pieces.map(q=>q.txt+' '+fmt(q.sum)).join(' + ');
-            what.innerHTML='Итого придёт<small>'+details+'</small>';
-          }
+        if(what && pieces.length>1){
+          const details=pieces.map(q=>q.txt+' '+fmt(q.sum)).join(' + ');
+          const markup='Итого придёт<small>'+details+'</small>';
+          if(what.innerHTML!==markup)what.innerHTML=markup;
         }
-        if(sum)sum.innerHTML=fmt(total)+'<small>вся выплата за эту дату</small>';
+        if(sum){
+          const markup=fmt(total)+'<small>вся выплата за эту дату</small>';
+          if(sum.innerHTML!==markup)sum.innerHTML=markup;
+        }
         items.slice(1).forEach(x=>x.row.remove());
       });
       const meta=sec.querySelector('.shead .meta');
