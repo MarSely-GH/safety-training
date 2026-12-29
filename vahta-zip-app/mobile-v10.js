@@ -212,7 +212,7 @@
   }
   function changeTab(k){if(!tabs.includes(k))return;active=k;try{localStorage.setItem('vahta.ui.tab',k);}catch(e){}mount();window.scrollTo(0,0);}
   function changeYear(offset){const y=Y()+Number(offset);if(y<2024||y>2045)return;S.cur=y;Yr(y);S.selY=y;S.sel=month;S.start=Math.min(month,9);persist();render();}
-  function pickMonth(m){month=guardMonth(m);S.sel=month;S.selY=Y();S.start=Math.min(month,9);persist();render();window.scrollTo(0,0);}
+  function pickMonth(m){month=guardMonth(m);S.sel=month;S.selY=Y();S.start=Math.min(month,9);if(active==='home')active='schedule';try{localStorage.setItem('vahta.ui.tab',active);}catch(e){}persist();render();window.scrollTo(0,0);}
   function paintDay(d){
     d=Number(d);const r=grid()[month],old=r[d-1],next=S.brush||'12';
     if(old===next)return;
