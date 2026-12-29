@@ -47,3 +47,11 @@ body{background:#edf3f6!important;padding:0 0 90px!important}
 #vahtaBackup .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #vahtaBackup button{border:1px solid #c9dfeb;background:#e2f2fa;border-radius:10px;color:#155e85;padding:10px;font-size:13px;font-weight:700}
 @media(max-width:560px){.wrap>section,.wrap>.panel{padding:12px!important}.wrap .pay .sum{font-size:13px}.wrap .pay .when{width:54px}.wrap .pay .what{font-size:12px}.wrap .pay .sum small{white-space:normal;font-size:9px}.wrap .cell{min-height:39px}#vahtaHome .bigmoney{font-size:26px}#vahtaHome .stat b{font-size:14px}}
+
+#vahtaOverview{border:1px solid #d3e0e8;background:#fff;border-radius:15px;padding:13px;margin-bottom:12px}
+#vahtaOverview .shead{margin-bottom:10px}
+#vahtaOverview .monthnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#vahtaOverview .monthnav button{min-height:57px;border:1px solid #dde8ed;background:#f5f9fb;border-radius:9px;color:#1c5677;padding:8px 4px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px}
+#vahtaOverview .monthnav span{font-size:12px;font-weight:750}
+#vahtaOverview .monthnav small{font-size:10px;color:#718b9a}
+#vahtaOverview .monthnav button:active{background:#d8edf9}
