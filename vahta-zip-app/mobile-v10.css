@@ -1,0 +1,179 @@
+/* Вахта · визуальная система v10 — мобильный календарь и сводка */
+:root{--a:#ffbd18;--ink:#17232d;--muted:#70818d;--paper:#fff;--line:#e6ebee;--navy:#07172c;--sky:#eaf3fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0!important;background:#f4f7fb!important;color:var(--ink)!important;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;padding:0 0 105px!important}
+.wrap{max-width:830px!important;margin:0 auto!important;padding:0 14px 28px!important}
+.wrap>header,.wrap>section,.wrap>.panel,.wrap>.pbtns{display:none}
+button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--a)!important;outline-offset:3px}
+#u10Top{position:sticky;top:0;z-index:90;display:flex;justify-content:space-between;align-items:center;gap:15px;margin:0 -14px 16px;padding:11px 16px;background:#ffffffee;border-bottom:1px solid #e6ecef;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);min-height:67px}
+#u10Top .brand{display:flex;align-items:center;gap:7px;min-width:0}
+#u10Top .brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:var(--a);color:#17242f;font-size:21px}
+#u10Top strong{font-size:18px;font-weight:900;letter-spacing:.08em}
+#u10Top .brand small{font-size:12px;color:#7e8b96;border-left:1px solid #d6dce2;padding-left:8px;letter-spacing:0}
+#u10Top .yearpicker{display:flex;align-items:center;gap:7px}
+#u10Top .yearpicker b{font-size:20px;letter-spacing:-.05em;min-width:47px;text-align:center}
+#u10Top .yearpicker button{border:0;background:#edf3f7;color:#153952;border-radius:12px;width:33px;height:35px;font-size:27px;font-weight:500;line-height:1;display:grid;place-items:center}
+#u10Nav{position:fixed;bottom:0;left:0;right:0;z-index:9999;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:7px 6px calc(7px + env(safe-area-inset-bottom));background:#fffefa;border-top:1px solid #e2e8ed;box-shadow:0 -7px 35px #162b3e15}
+#u10Nav button{min-width:0;min-height:55px;border:0;background:none;color:#66747d;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700;gap:3px;white-space:nowrap}
+#u10Nav button[aria-current=page]{color:#a86800;background:#fff0cf}
+#u10Nav .tab-icon{font-size:24px;line-height:1}
+.aurora{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;background:
+  radial-gradient(ellipse 78% 42% at 83% 17%,#12b28775 0,#0a796355 39%,transparent 70%),
+  radial-gradient(ellipse 79% 58% at 52% 5%,#466b7a66,transparent 70%),
+  linear-gradient(150deg,#102441 0,#08172b 51%,#163e65 100%);min-height:235px;color:#fff;box-shadow:0 12px 30px #0b34562d}
+.aurora::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 31% at 70% 32%,#13e49a54,transparent 65%);filter:blur(18px);transform:rotate(-19deg);opacity:.85;z-index:-1}
+.aurora-stars{position:absolute;inset:0;background-image:radial-gradient(#fff9 .9px,transparent 1px),radial-gradient(#fff9 .6px,transparent 1px);background-size:47px 53px,71px 79px;background-position:7px 11px,21px 40px;opacity:.4;z-index:-1}
+.aurora-wave{position:absolute;width:96%;height:52%;top:-9%;right:-25%;transform:rotate(-22deg);border-radius:50%;box-shadow:0 20px 27px 0 #52f0a245,0 48px 32px #2dbc8c23;filter:blur(10px);z-index:-1}
+.aurora-ridge{position:absolute;bottom:0;left:0;right:0;height:53%;background:linear-gradient(175deg,#17345091,#071329e0);clip-path:polygon(0 68%,12% 52%,22% 65%,36% 31%,45% 53%,57% 25%,69% 49%,83% 16%,100% 46%,100% 100%,0 100%);opacity:.76;z-index:-1}
+.aurora-content{padding:21px 20px 24px;position:relative;z-index:1}
+.hero-eyebrow{color:#ffce62;font-size:12px;font-weight:800;letter-spacing:.17em}
+.aurora h1{font-size:29px;line-height:1.16;margin:13px 0 22px;font-weight:850;letter-spacing:-.035em}
+.hero-caption{font-size:13px;color:#c8dde8;margin:0 0 5px}
+.hero-money{font-weight:900;font-size:clamp(28px,7vw,39px);letter-spacing:-.04em;overflow-wrap:anywhere;line-height:1.2}
+.hero-foot{font-size:12px;line-height:1.48;color:#dcecf5;margin-top:9px;max-width:550px}
+.highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:13px 0 16px}
+.highlights>div{border:1px solid var(--line);background:#fff;border-radius:18px;padding:14px 11px;min-width:0;box-shadow:0 5px 15px #203a4e08}
+.highlights small{font-size:11px;color:#677988;display:block;line-height:1.2;min-height:27px}
+.highlights strong{font-size:18px;font-weight:850;letter-spacing:-.035em;display:block;white-space:nowrap;margin-top:5px}
+.u-panel{background:#fff;border:1px solid var(--line);border-radius:20px;margin-bottom:15px;padding:17px;box-shadow:0 7px 20px #122b4110}
+.u-section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 13px}
+.u-section-title h2{font-size:18px;letter-spacing:-.02em;text-transform:none;margin:0;color:#162833;font-weight:850}
+.u-section-title small{font-size:11px;color:#72818c;text-align:right}
+.u-section-title>button{border:0;background:none;color:#b27800;font-size:12px;font-weight:800;text-align:right;white-space:nowrap}
+.u-panel .muted{font-size:12px;line-height:1.52;color:#72828b;margin:10px 0 2px}
+.payout{display:flex;gap:10px;align-items:center;border-top:1px solid #ebeff2;padding:13px 0}
+.payout:first-of-type{border-top:0}
+.payout-date{font-size:12px;font-weight:850;color:#c1840c;min-width:78px;flex-shrink:0}
+.payout-center{flex:1;min-width:0;font-size:12px;color:#25333e;line-height:1.4}
+.payout-center strong{display:block;font-weight:650;font-size:12px}
+.payout-center small{font-size:11px;color:#8999a3;display:block;margin-top:3px}
+.payout-center span{display:block;font-size:12px;margin-bottom:3px}
+.payout b{font-size:15px;font-weight:900;white-space:nowrap}
+.monthly-earn{width:100%;border:0;border-top:1px solid #ebeff2;border-radius:0;background:none;display:flex;align-items:center;justify-content:space-between;text-align:left;padding:11px 1px;color:#20303a;gap:8px}
+.monthly-earn span{font-size:13px;font-weight:700}
+.monthly-earn small{display:block;font-size:11px;color:#86949e;font-weight:400;margin-top:2px}
+.monthly-earn b{font-size:14px;font-weight:800;white-space:nowrap}
+.yearbars{display:flex;flex-direction:column;gap:10px}
+.yearbar{display:grid;grid-template-columns:34px minmax(0,1fr) 41px;gap:8px;align-items:center;background:none;border:0;padding:4px 0;width:100%;text-align:left;border-radius:7px;color:#435461}
+.yearbar .yname{font-weight:850;font-size:11px;letter-spacing:.02em}
+.yearbar .yhours{font-size:11px;text-align:right;font-weight:750;color:#87929b}
+.bar-track{display:flex;gap:1px;align-items:stretch;overflow:hidden;width:100%;height:19px;border-radius:999px;background:#e9edf0}
+.bar-track .seg{flex:1 1 0;min-width:0}
+.seg.day{background:#ffad19}.seg.night{background:#323b94}.seg.road{background:#f7d75e}.seg.vac{background:#2caea0}.seg.off{background:#9ed3b8}.seg.empty{background:#e6eaed}
+.yearbar.on .bar-track{outline:2px solid #e7b53c;outline-offset:2px}
+.yearbar.on .yname{color:#a47100}
+.year-aurora{margin:0 0 16px;min-height:250px}
+.aurora-heading{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:21px;font-weight:850}
+.aurora-heading small{font-size:12px;font-weight:450;color:#b4ccd8}
+.count-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:22px 0}
+.count-grid strong{display:block;font-size:30px;line-height:1.1;letter-spacing:-.04em}
+.count-grid span{font-size:11px;color:#cad9e2;line-height:1.3;display:block;margin-top:4px}
+.progress-shell{height:9px;background:#34516d;border-radius:99px;overflow:hidden}
+.progress-used{height:100%;background:linear-gradient(90deg,#ffb427,#2de0a8);border-radius:99px}
+.aurora-legend{display:flex;gap:7px 12px;align-items:center;flex-wrap:wrap;margin:12px 0 0;color:#d4e2e9;font-size:11px}
+.aurora-legend span{white-space:nowrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.dot-day{background:#ffad19}.dot-road{background:#f7d75e}.dot-vac{background:#2caea0}.dot-blank{background:#7792aa}
+.aurora-note{margin:12px 0 0;font-size:10px;color:#bdd0da}
+.strip-legend{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:10px;color:#748994;margin:0 0 12px}
+.key{height:9px;width:9px;border-radius:3px;display:inline-block;margin-left:5px}
+.key.day{background:#ffad19}.key.night{background:#323b94}.key.road{background:#f7d75e}.key.vac{background:#2caea0}
+.calendar-panel{padding:0 0 16px;overflow:hidden}
+.calendar-panel>.u-section-title,.calendar-panel>.brush-v10,.calendar-panel>.monthgrid,.calendar-panel>.range-actions,.calendar-panel>.muted,.calendar-panel>.calendar-pay,.calendar-panel>.calstats{margin-left:15px;margin-right:15px}
+.calendar-banner{background:linear-gradient(140deg,#dff2ff,#f5f5fb 57%,#d8f1e7);padding:18px 16px;color:#192d43;position:relative;overflow:hidden}
+.calendar-banner::after{content:'';position:absolute;right:-32px;top:-35px;width:150px;height:155px;background:radial-gradient(ellipse at center,#34cbaa65 0,transparent 73%);border-radius:50%;filter:blur(12px)}
+.calendar-banner .mini{font-size:11px;letter-spacing:.12em;color:#567f94;font-weight:700}
+.calendar-banner .calhead{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:8px 0;font-size:21px}
+.calendar-banner .calhead strong{font-weight:900;letter-spacing:-.035em}
+.calendar-banner .calhead button{z-index:1;position:relative;border:0;border-radius:50%;background:white;color:#1d4860;box-shadow:0 2px 7px #153b4619;width:38px;height:38px;font-size:28px}
+.calendar-banner>div:last-child{font-size:12px;color:#537386}
+.calstats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:13px 0;margin-bottom:10px;border-bottom:1px solid #e5edf1}
+.calstats span{font-size:11px;text-align:center;color:#657d8d}
+.calstats b{font-size:18px;display:block;color:#233e54}
+.brush-v10{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.brush-code{min-height:42px;border:1px solid transparent;border-radius:10px;font-size:13px;font-weight:850;background:#edf0f3;color:#667781}
+.brush-code.day{background:#ffdf9e;color:#855008}
+.brush-code.night{background:#323b94;color:#f1f3ff}
+.brush-code.road{background:#fff0ab;color:#86640c}
+.brush-code.vac{background:#bde9e2;color:#1e7365}
+.brush-code.off{background:#c9e4d0;color:#295a42}
+.brush-code.chosen{outline:3px solid #ffb710;outline-offset:1px;box-shadow:0 0 0 2px white inset}
+.monthgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.monthgrid .weekday{text-align:center;padding:7px 0;font-size:11px;font-weight:750;color:#83919c}
+.daycell{position:relative;min-width:0;min-height:62px;border-radius:11px;border:1px solid #ecf0f3;background:#f1f4f6;color:#a6b0b8;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 2px 7px}
+.daycell.day{background:#ffe4b3;border-color:#ffda98;color:#633b03}
+.daycell.night{background:#394596;border-color:#394596;color:#fff}
+.daycell.road{background:#fff3bb;border-color:#f7e1a1;color:#785309}
+.daycell.vac{background:#b9e8dc;border-color:#a5ddd2;color:#216a5d}
+.daycell.off{background:#d4eadb;border-color:#cae4d2;color:#315443}
+.daycell.today{outline:2px solid #d99b04;outline-offset:1px}
+.dayno{font-size:15px;font-weight:800;line-height:1.1}
+.daycode{font-size:10px;font-weight:750;white-space:nowrap;line-height:1.1}
+.range-actions{display:flex;align-items:center;gap:9px;margin-top:16px;flex-wrap:wrap}
+.range-actions>button{border:1px solid #e3e9ed;border-radius:10px;background:#f8fafb;padding:9px 13px;font-size:12px;color:#3b5a6e;font-weight:750}
+.range-actions details{position:relative;flex:1;min-width:160px}
+.range-actions summary{display:flex;align-items:center;justify-content:center;padding:9px 8px;background:#e7f2f8;border:1px solid #d8e7ef;border-radius:10px;color:#1c637f;font-weight:750;font-size:12px;cursor:pointer;text-align:center}
+.range-form{display:flex;gap:7px;align-items:end;flex-wrap:wrap;background:#f5f9fb;padding:12px;border:1px solid #dbeaf0;border-radius:12px;margin-top:6px}
+.range-form label{flex:1;min-width:70px;font-size:11px}
+.range-form input{width:100%;height:39px;border-radius:8px;border:1px solid #dae4e9;background:white;padding:8px}
+.range-form button{background:#ffbf21;color:#3d2b00;border:0;border-radius:9px;min-height:39px;font-weight:800}
+.calendar-pay{background:#ecf5f9;border-radius:12px;padding:13px;margin-top:14px}
+.calendar-pay span{font-size:12px;color:#5d7886;display:block}
+.calendar-pay strong{font-size:23px;font-weight:850;display:block;margin-top:6px;color:#1a4860}
+.calendar-pay button{display:block;background:none;border:0;color:#a46c08;padding:9px 0 0;font-size:12px;font-weight:800}
+.payout-large{align-items:start}
+#u10MoneyWrap>.u-panel:first-child{margin-bottom:16px}
+#u10Review input{width:100%;padding:11px;background:#fff;border:1px solid #d8e4ea;border-radius:10px;font-size:16px}
+#u10Road .road-aurora{min-height:170px;margin-bottom:14px}
+#u10Road .road-aurora h1{margin-bottom:12px}
+.road-day{display:flex;justify-content:space-between;padding:11px 2px;border-bottom:1px solid #edf1f4;font-size:13px}
+.road-day b{color:#215b82}
+.tripcard{border:1px solid #e5edf0;background:#fafcff;border-radius:14px;padding:15px;margin-bottom:10px}
+.trip-top{display:flex;justify-content:space-between;align-items:center;gap:7px;color:#a16b00;font-size:12px;font-weight:800}
+.trip-top button{border:0;background:#eaeef1;border-radius:50%;width:30px;height:30px;font-size:20px;color:#5e7484}
+.trip-city{font-size:16px;font-weight:800;margin:10px 0}
+.trip-city span{color:#d7a629}
+.tripcard small{font-size:12px;color:#718695}
+.trip-editor summary{padding:13px;text-align:center;border-radius:11px;background:#ffce50;color:#3e300d;font-weight:800;cursor:pointer}
+.trip-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.trip-form label{font-size:11px;color:#657f8e}
+.trip-form input{display:block;width:100%;font-size:13px;background:#fff;border:1px solid #dae5eb;border-radius:9px;min-height:42px;padding:8px;margin-top:4px}
+.trip-form button{grid-column:1/-1;background:#ffc429;border:0;border-radius:11px;padding:12px;font-weight:850}
+#u10Backup .backup-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+.backup-actions button{background:#fff0bc;border:0;border-radius:10px;min-height:44px;color:#674c05;font-weight:800;font-size:12px}
+body #app>section.okl{display:block}
+body #app>.pbtns{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+body #app>.pbtns .pbtn{min-height:48px;border-radius:11px;border-color:#d5e1e7;background:white;color:#28627c}
+body #app>.panel{display:block;overflow-x:auto;background:white;border:1px solid var(--line);border-radius:18px}
+body #app>section{background:white;border-color:#e4ebef;border-radius:18px}
+body #app>section .shead h2{color:#335970}
+body #app>section .pay .sum{font-size:15px}
+body #app>section input[type=number]{font-size:14px;min-height:42px;border-radius:9px}
+@media(max-width:530px){
+  .wrap{padding:0 10px 24px!important}
+  #u10Top{margin:0 -10px 12px;padding:8px 11px;min-height:60px}
+  #u10Top strong{font-size:16px}
+  #u10Top .brand small{font-size:11px}
+  .u-panel{padding:13px;border-radius:18px}
+  .aurora-content{padding:20px 17px}
+  .aurora h1{font-size:25px}
+  .highlights{gap:6px}
+  .highlights>div{padding:11px 7px;border-radius:14px}
+  .highlights strong{font-size:13px}
+  .highlights small{font-size:10px}
+  .payout-date{font-size:11px;min-width:64px}
+  .payout b{font-size:13px}
+  .payout-center{font-size:11px}
+  .count-grid strong{font-size:25px}
+  .calendar-panel>.u-section-title,.calendar-panel>.brush-v10,.calendar-panel>.monthgrid,.calendar-panel>.range-actions,.calendar-panel>.muted,.calendar-panel>.calendar-pay,.calendar-panel>.calstats{margin-left:10px;margin-right:10px}
+  .monthgrid{gap:3px}
+  .daycell{min-height:55px;border-radius:9px;padding:7px 1px 6px}
+  .dayno{font-size:13px}
+  .daycode{font-size:9px}
+  .brush-v10{gap:5px}
+  .brush-code{min-height:41px}
+  #u10Nav button{font-size:10px}
+  #u10Nav .tab-icon{font-size:22px}
+}
