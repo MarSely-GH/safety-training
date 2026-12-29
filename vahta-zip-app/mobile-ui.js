@@ -42,6 +42,12 @@ function home(){
   '<div class="panel"><div class="panelhead"><h3>По месяцам</h3><small>сумма на руки</small></div>'+monthHtml+'<p class="hint">Сумма заработана за указанный месяц. Выплата может поступить в следующем. Нажми на месяц для подробной расчётки.</p></div>'+
   '<p class="hint">Прогноз основан на твоих настройках. Аванс и отпускные могут отличаться от фактического расчёта бухгалтерии.</p>';
 }
+function overview(){
+  const y=Number(S.cur),mm=calcYear(y);
+  return '<section id="vahtaOverview"><div class="shead"><h2>Все 12 месяцев · '+y+'</h2><div class="meta">нажми для перехода</div></div><div class="monthnav">'+mm.map(function(m,i){
+    return '<button type="button" data-vahta-schedulemonth="'+i+'"><span>'+MONTHS[i]+'</span><small>'+m.hours+' ч · '+m.nightH+' ночных</small></button>';
+  }).join("")+'</div></section>';
+}
 function reconcile(){
   const y=Number(S.selY||S.cur),m=Number(S.sel),net=calcYear(y)[m].net;
   let val="";try{val=localStorage.getItem("vahta.actual."+y+"-"+m)||"";}catch(e){}
@@ -58,14 +64,15 @@ function mount(){
     nav.innerHTML=Object.keys(names).map(function(k){return '<button type="button" data-vahta-tab="'+k+'"><span class="ico">'+icons[k]+'</span><span>'+names[k]+'</span></button>';}).join("");
     document.body.appendChild(nav);
   }
-  ["vahtaTop","vahtaHome","vahtaReview","vahtaBackup"].forEach(function(id){let p=document.getElementById(id);if(p)p.remove();});
+  ["vahtaTop","vahtaHome","vahtaOverview","vahtaReview","vahtaBackup"].forEach(function(id){let p=document.getElementById(id);if(p)p.remove();});
   const top=document.createElement("div");top.id="vahtaTop";
   top.innerHTML='<strong>Вахта · '+names[tab]+'</strong><div class="yrline">'+[Number(S.cur)-1,Number(S.cur),Number(S.cur)+1].map(function(y){return '<button type="button" data-act="year" data-y="'+y+'" class="'+(y==S.cur?"on":"")+'">'+y+'</button>';}).join("")+'</div>';
   app.insertBefore(top,app.firstChild);
   if(tab==="home"){let div=document.createElement("div");div.id="vahtaHome";div.innerHTML=home();top.insertAdjacentElement("afterend",div);}
+  if(tab==="schedule"){let d=document.createElement("div");d.innerHTML=overview();top.insertAdjacentElement("afterend",d.firstElementChild);}
   const children=Array.from(app.children);
   children.forEach(function(el){
-    if(el.id==="vahtaTop"||el.id==="vahtaHome")return;
+    if(el.id==="vahtaTop"||el.id==="vahtaHome"||el.id==="vahtaOverview")return;
     let t="other",h=el.querySelector&&el.querySelector(":scope > .shead > h2"),title=h?h.textContent.trim():"";
     if(el.tagName==="HEADER")t="header";
     else if(title==="Оклад")t="oklad";
@@ -89,10 +96,13 @@ function mount(){
 const previousRender=render;
 render=function(){previousRender();mount();};
 document.addEventListener("click",function(e){
-  let b=e.target.closest("[data-vahta-tab],[data-vahta-month],[data-vahta-action]");if(!b)return;
+  let b=e.target.closest("[data-vahta-tab],[data-vahta-month],[data-vahta-schedulemonth],[data-vahta-action]");if(!b)return;
   if(b.dataset.vahtaTab){
     tab=b.dataset.vahtaTab;try{localStorage.setItem("vahta.ui.tab",tab);}catch(e){}
     mount();window.scrollTo(0,0);
+  }else if(b.hasAttribute("data-vahta-schedulemonth")){
+    const m=Number(b.dataset.vahtaSchedulemonth);S.start=m;S.sel=m;S.selY=S.cur;
+    save();render();window.scrollTo(0,0);
   }else if(b.hasAttribute("data-vahta-month")){
     S.sel=Number(b.dataset.vahtaMonth);S.selY=S.cur;S.start=Math.max(0,Math.min(9,S.sel-1));
     tab="money";try{localStorage.setItem("vahta.ui.tab",tab);}catch(e){}
