@@ -4,7 +4,7 @@
 html{scroll-behavior:smooth}
 body{margin:0!important;background:#f4f7fb!important;color:var(--ink)!important;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;padding:0 0 105px!important}
 .wrap{max-width:830px!important;margin:0 auto!important;padding:0 14px 28px!important}
-.wrap>header,.wrap>section,.wrap>.panel,.wrap>.pbtns{display:none}
+.wrap>header{display:none}
 button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--a)!important;outline-offset:3px}
 #u10Top{position:sticky;top:0;z-index:90;display:flex;justify-content:space-between;align-items:center;gap:15px;margin:0 -14px 16px;padding:11px 16px;background:#ffffffee;border-bottom:1px solid #e6ecef;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);min-height:67px}
