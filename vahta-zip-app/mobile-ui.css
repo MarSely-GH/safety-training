@@ -1,0 +1,49 @@
+
+:root{--ub:#165f85;--ud:#173044;--ul:#d7e2e8}
+body{background:#edf3f6!important;padding:0 0 90px!important}
+.wrap{max-width:920px!important;padding:12px 12px 36px!important}
+.wrap>section,.wrap>.panel{background:#fff!important;border:1px solid var(--ul)!important;border-radius:16px!important;padding:14px!important;box-shadow:0 3px 12px #11334a09}
+.wrap .pay .sum{font-size:15px}.wrap .pay .when{width:60px}
+.wrap .days{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wrap .cell{min-height:43px;justify-content:center;border-radius:7px}
+.wrap .br,.wrap .chip,.wrap .yr,.wrap .tgl,.wrap .pbtn{border-radius:8px!important}
+.wrap button{min-height:37px}
+#vahtaNav{position:fixed;z-index:9999;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:7px 7px calc(7px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #d1dce3;box-shadow:0 -5px 18px #14304720}
+#vahtaNav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:11px;background:transparent;color:#687c89;min-height:54px;font-size:11px;font-weight:700}
+#vahtaNav button[aria-current=page]{background:#e3f2fa;color:#155f85}
+#vahtaNav .ico{font-size:22px;line-height:1}
+#vahtaTop{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid var(--ul);padding:10px 12px;margin-bottom:12px;border-radius:13px}
+#vahtaTop strong{font-size:16px}
+#vahtaTop .yrline{display:flex;gap:4px}
+#vahtaTop button{border:1px solid #cbdbe4;border-radius:8px;background:#fff;color:#59778a;padding:7px 9px;min-height:34px;font-size:12px;font-weight:700}
+#vahtaTop button.on{background:var(--ub);border-color:var(--ub);color:#fff}
+#vahtaHome{margin-bottom:12px}
+#vahtaHome .hero-panel{background:linear-gradient(135deg,#152b40,#187493);border-radius:18px;color:white;padding:18px 16px;box-shadow:0 6px 20px #13465b36}
+#vahtaHome .kicker{font-size:11px;letter-spacing:.07em;opacity:.8}
+#vahtaHome h3{font-size:22px;line-height:1.2;margin:6px 0 12px}
+#vahtaHome .bigmoney{font-size:28px;font-weight:850;overflow-wrap:anywhere;line-height:1.2;margin:7px 0}
+#vahtaHome .detail{font-size:12px;color:#d5eaf5;line-height:1.4}
+#vahtaHome .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+#vahtaHome .stat{display:block;background:#fff;border:1px solid var(--ul);border-radius:12px;padding:11px 8px;min-width:0}
+#vahtaHome .stat small{display:block;color:#6a7b89;font-size:11px;min-height:29px}
+#vahtaHome .stat b{display:block;font-size:15px;white-space:nowrap}
+#vahtaHome .panel{background:#fff;border:1px solid var(--ul);border-radius:15px;padding:14px;margin:10px 0}
+#vahtaHome .panelhead{display:flex;justify-content:space-between;gap:7px;align-items:center;margin-bottom:5px}
+#vahtaHome .panelhead h3{margin:0;font-size:16px}
+#vahtaHome .panelhead small{font-size:11px;color:#718794;text-align:right}
+#vahtaHome .payitem{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e6edf1}
+#vahtaHome .payitem .date{color:var(--ub);font-weight:800;font-size:13px}
+#vahtaHome .payitem p{font-size:11px;color:#667c89;margin:4px 0 0}
+#vahtaHome .payitem b{font-size:16px;white-space:nowrap}
+#vahtaHome .monthrow{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;border-bottom:1px solid #e6edf1;background:transparent;border-radius:0;color:#163343;text-align:left;padding:12px 3px}
+#vahtaHome .monthrow span{font-size:13px;font-weight:700}
+#vahtaHome .monthrow small{display:block;color:#728795;font-size:11px;font-weight:400;margin-top:3px}
+#vahtaHome .monthrow b{font-size:14px;white-space:nowrap}
+#vahtaHome .hint,#vahtaReview p,#vahtaBackup p{font-size:12px;color:#64808f;line-height:1.5}
+#vahtaReview{padding:13px;border:1px solid #c9dae6;background:#f0f7fb;border-radius:12px;margin:12px 0}
+#vahtaReview h3{font-size:15px;margin:0 0 7px}
+#vahtaReview input{background:#fff;min-height:42px}
+#vahtaReview .diff{font-size:13px;font-weight:700;margin-top:8px}
+#vahtaBackup .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#vahtaBackup button{border:1px solid #c9dfeb;background:#e2f2fa;border-radius:10px;color:#155e85;padding:10px;font-size:13px;font-weight:700}
+@media(max-width:560px){.wrap>section,.wrap>.panel{padding:12px!important}.wrap .pay .sum{font-size:13px}.wrap .pay .when{width:54px}.wrap .pay .what{font-size:12px}.wrap .pay .sum small{white-space:normal;font-size:9px}.wrap .cell{min-height:39px}#vahtaHome .bigmoney{font-size:26px}#vahtaHome .stat b{font-size:14px}}
